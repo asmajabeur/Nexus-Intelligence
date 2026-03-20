@@ -1,0 +1,23 @@
+# Caches Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environnements Virtuels
+.env
+.venv/
+env/
+venv/
+ENV/
+
+# Databases locales persistantes (Stockage Docker Volumes Mappés)
+qdrant_storage/
+neo4j_data/
+
+# Cache d'Extraction Temporelle RAG
+cache/
+
+# Outils Dev
+.pytest_cache/
+.vscode/
+.idea/
