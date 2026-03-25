@@ -1,3 +1,11 @@
+---
+title: Nexus Intelligence
+emoji: 🌌
+colorFrom: blue
+colorTo: purple
+sdk: docker
+pinned: false
+---
 # NEXUS AI — Moteur de Veille Stratégique RAG Multi-Agent
 
 NEXUS est une plateforme d'Intelligence Artificielle de classe entreprise conçue pour agréger, sourcer, analyser et synthétiser l'état de l'art scientifique et technologique mondial. 
@@ -14,7 +22,7 @@ Le système est découpé en 10 étapes modulaires constituant le pipeline ETL e
 5. **Indexation Vectorielle Qdrant** (`processors/qdrant_manager.py`) : Moteur HNSW ultra-rapide optimisé sur Produit Scalaire (Dot Product) pour les millisecondes (SLA P95 < 4s).
 6. **Temporal RAG** (`processors/temporal_retriever.py`) : Fonction mathématique de décroissance exponentielle (Decay Function) luttant contre la "Fraude Sémantique Temporelle" (pénalise les vieux papiers obsolètes face aux récents).
 7. **GraphRAG Neo4j** (`processors/graph_manager.py`) : Implémente le moteur relationnel (Cypher) pour le PageRank Académique (trouver le document "Référence Périphérique" ultime qui est le plus cité).
-8. **Orchestrateur LangGraph** (`processors/nexus_agents.py`) : Pipeline asynchrone gouvernant 3 agents experts (Chercheur, Critique, Rédacteur) forçant le LLM Claude 3.5 Sonnet à tracer ses sources de façon in-text pure.
+8. **Orchestrateur LangGraph** (`processors/nexus_agents.py`) : Pipeline asynchrone gouvernant 3 agents experts (Chercheur, Critique, Rédacteur) forçant le LLM LLaMA 3 (Groq) Sonnet à tracer ses sources de façon in-text pure.
 9. **Évaluation MLOps Ragas** (`evaluation/ragas_evaluator.py`) : Thermomètre algorithmique (Assessment Model) vérifiant "hors ligne" et de façon autonome la totale "Faithfulness" des générations générées (Cible Audit MLOps > 0.88).
 10. **Application Fullstack Web** (`api.py` & `app.py`) : Serveur REST Asynchrone FastAPI + Interface Web UI Streamlit "Moderne/Classique" (Design Neumorphique / Academia).
 
@@ -23,7 +31,7 @@ Le système est découpé en 10 étapes modulaires constituant le pipeline ETL e
 ### 1. Pré-Requis
 - Python 3.10+
 - Docker Desktop (Pour l'orchestration Qdrant et Neo4j)
-- Clé API Anthropic (Claude 3.5)
+- Clé API Groq (LLaMA 3 (Groq))
 
 ### 2. Démarrer les Bases de Données (Couches Persistance)
 Le projet requiert le Hub Vectoriel et le Hub Graphe locaux.
@@ -40,7 +48,7 @@ pip install -r requirements.txt
 Créer un fichier `.env` à la racine de l'application (ou injecter les variables d'environnement dans le cluster) :
 ```env
 # Clé LLM Magistrale (Cerveau Cognitif)
-ANTHROPIC_API_KEY=sk-ant-api03...
+GROQ_API_KEY=sk-ant-api03...
 
 # Clés de Collecte Open Patent Services (La veille de R&D Hardware Nvidia/Apple/Meta)
 EPO_CONSUMER_KEY=votre_cle
@@ -66,7 +74,7 @@ streamlit run app.py
 ```
 
 ## 🧠 Stack Technologique (Détails Spécification)
-- **RAG & Agents** : `LangChain`, `LangGraph`, `langchain-anthropic`
+- **RAG & Agents** : `LangChain`, `LangGraph`, `langchain-groq`
 - **Machine Learning (Spatial)** : `Sentence-Transformers`, `PyTorch` (`intfloat/multilingual-e5-large`)
 - **Bases de données (Vectors & Graphs)** : `Qdrant` (HNSW Dot-Product), `Neo4j` (Cypher Graph Database Merge)
 - **Web & Frontale** : `FastAPI`, `Streamlit`
